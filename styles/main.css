@@ -216,3 +216,10 @@
 .training-history-entry small{display:block;color:#aeb4c0;margin-top:3px}
 .training-history-awards{display:flex;flex-wrap:wrap;gap:5px}
 @media(max-width:650px){.training-macro-list{grid-template-columns:1fr}.training-xp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.training-history-entry{align-items:flex-start;flex-direction:column}}
+
+/* Paginação do histórico: 20 registros por página */
+.training-history-pagination{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:8px;border-top:1px solid #414653;color:#aeb4c0;font-size:11px}
+.training-history-pagination>div{display:flex;gap:6px}
+.training-history-pagination button{background:#343a46;color:#fff;border:1px solid #596171;border-radius:6px;padding:6px 10px;cursor:pointer}
+.training-history-pagination button:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:600px){.training-history-pagination{align-items:flex-start;flex-direction:column}}
