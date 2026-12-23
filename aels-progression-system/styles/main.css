@@ -1,0 +1,26 @@
+#aels-progression-window .window-content{background:#17191f;color:#eee;padding:14px}
+.aels-progression-form{display:flex;flex-direction:column;gap:14px}
+.aels-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.summary-card{background:#292d36;border:1px solid #414653;border-radius:9px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.summary-card span{color:#d6b66c;font-size:12px}.summary-card strong{font-size:24px}
+.actor-picker{display:flex;align-items:center;gap:12px}
+.actor-picker select,.add-xp-controls select,.add-xp-controls input{background:#222630;color:#eee;border:1px solid #555d6d;border-radius:6px;padding:7px}
+.section-title{color:#d6b66c;margin:4px 0 0}
+.ability-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ability-card{background:#292d36;border:1px solid #414653;border-radius:9px;padding:13px;min-width:0}
+.ability-card header{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #555;padding-bottom:8px;margin-bottom:10px}
+.ability-card h3{margin:0;color:#f0d28b;font-size:15px}.next-score,.ability-card small{color:#b9bdc7;font-size:11px}
+.ability-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ability-fields label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#c8cbd2}
+.ability-fields input{width:100%;min-width:0;background:#171a20;color:#fff;border:1px solid #596171;border-radius:5px;padding:7px}
+.progress-label{display:flex;justify-content:space-between;margin:12px 0 5px;font-size:12px}
+.progress-track{height:11px;background:#111319;border-radius:20px;overflow:hidden;border:1px solid #505766}
+.progress-fill{height:100%;background:#c49a45;transition:width .12s ease}
+.progress-slider{width:100%;margin:9px 0 3px;accent-color:#d6b66c;cursor:pointer}
+.add-xp-panel{background:#20242d;border:1px solid #414653;border-radius:9px;padding:12px}
+.add-xp-panel h3{margin:0 0 10px;color:#d6b66c}
+.add-xp-controls{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+.add-xp-controls button{background:#a77d32;color:#fff;border:0;border-radius:6px;padding:7px 12px;cursor:pointer}
+.formula-note,.no-actor{color:#aeb4c0;font-size:11px;margin:0}
+.aels-progression-open{margin-left:6px}
+@media(max-width:600px){.aels-summary{grid-template-columns:1fr}.ability-grid{grid-template-columns:1fr}.add-xp-controls{grid-template-columns:1fr}}
