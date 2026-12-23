@@ -98,6 +98,13 @@
             </article>
           {{/each}}
         </div>
+        <div class="training-history-pagination">
+          <span>Página {{historyPage}} de {{historyPageCount}} · {{historyTotal}} registros</span>
+          <div>
+            <button type="button" data-action="history-previous" {{#unless historyHasPrevious}}disabled{{/unless}}>Anterior</button>
+            <button type="button" data-action="history-next" {{#unless historyHasNext}}disabled{{/unless}}>Próxima</button>
+          </div>
+        </div>
       {{else}}<p class="formula-note">Nenhuma atividade executada ainda.</p>{{/if}}
     </section>
     <section class="add-xp-panel"><h3>Adicionar XP manualmente</h3>
