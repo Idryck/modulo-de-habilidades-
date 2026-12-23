@@ -6,38 +6,51 @@
   </section>
   <div class="actor-picker">
     <label for="aels-actor">Personagem</label>
-    <select id="aels-actor" name="actorId">
-      <option value="">Selecione um personagem</option>
+    <select id="aels-actor" name="actorId"><option value="">Selecione um personagem</option>
       {{#each actors}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}
     </select>
   </div>
   {{#if hasActor}}
+    <section class="boon-panel">
+      <h3>Barreiras de atributos — Epic Boons</h3>
+      {{#if hasBoons}}
+        <p class="formula-note">Cada Epic Boon rompe a barreira de um único atributo. Escolha qual atributo recebeu o aumento; a escolha fica salva neste personagem.</p>
+        {{#each boons}}
+          <div class="boon-row"><div class="boon-name">{{name}}</div>
+            {{#if options.length}}
+              <label>Barreira rompida<select data-action="boon-assignment" data-item-id="{{id}}">
+                <option value="">Não aplicado</option>
+                {{#each options}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+              </select></label>
+            {{else}}<small>Não foi possível identificar atributos elegíveis na descrição deste Boon.</small>{{/if}}
+          </div>
+        {{/each}}
+      {{else}}<p class="formula-note">Nenhum Epic Boon foi identificado na ficha. Adicione o talento à ficha para habilitar a seleção.</p>{{/if}}
+      {{#if barbarian20}}<p class="formula-note">Bárbaro nível 20 identificado: Força e Constituição podem chegar naturalmente a 25.</p>{{/if}}
+    </section>
     <h3 class="section-title">Atributos básicos — {{actorName}}</h3>
     <section class="ability-grid">
       {{#each rows}}
         <article class="ability-card">
           <header><h3>{{label}}</h3><span class="next-score">Próximo: {{nextScore}}</span></header>
           <div class="ability-fields">
-            <label>Valor atual<input type="number" min="1" max="100" step="1" value="{{score}}" data-action="score" data-key="{{key}}"></label>
-            <label>XP acumulado<input type="number" min="0" step="1" value="{{xp}}" data-action="xp" data-key="{{key}}"></label>
+            <label>Valor atual<input type="number" min="1" max="{{cap}}" step="1" value="{{score}}" data-action="score" data-key="{{key}}"></label>
+            <label>XP acumulado<input type="number" min="0" step="1" value="{{xp}}" data-action="xp" data-key="{{key}}" {{#if atCap}}disabled{{/if}}></label>
           </div>
           <div class="progress-label"><span>{{xp}} / {{needed}} XP</span><strong data-percent="{{key}}">{{roundPercent percent}}%</strong></div>
           <div class="progress-track"><div class="progress-fill" data-fill="{{key}}" style="width:{{percent}}%"></div></div>
-          <input class="progress-slider" type="range" min="0" max="100" step="1" value="{{roundPercent percent}}" data-action="slider" data-key="{{key}}">
-          <small data-remaining="{{key}}">{{remaining}} XP restantes</small>
+          <input class="progress-slider" type="range" min="0" max="100" step="1" value="{{roundPercent percent}}" data-action="slider" data-key="{{key}}" {{#if atCap}}disabled{{/if}}>
+          <small data-remaining="{{key}}">{{#if atCap}}Limite atingido: {{cap}} ({{capReason}}){{else}}{{remaining}} XP restantes · Limite {{cap}}{{/if}}</small>
         </article>
       {{/each}}
     </section>
-    <section class="add-xp-panel">
-      <h3>Adicionar XP de treinamento</h3>
+    <section class="add-xp-panel"><h3>Adicionar XP de treinamento</h3>
       <div class="add-xp-controls">
-        <select name="xpAbility">{{#each rows}}<option value="{{key}}">{{label}}</option>{{/each}}</select>
+        <select name="xpAbility">{{#each rows}}<option value="{{key}}" {{#if atCap}}disabled{{/if}}>{{label}}{{#if atCap}} — limite atingido{{/if}}</option>{{/each}}</select>
         <input type="number" name="xpAmount" min="1" step="1" placeholder="Quantidade de XP">
         <button type="button" data-action="add-xp"><i class="fas fa-plus"></i> Adicionar XP</button>
       </div>
     </section>
-    <p class="formula-note">Custo: mínimo de 100 XP; acima de 10, 100 × (atributo atual − 10). Exemplo: Força 18 → 19 custa 800 XP. O XP excedente passa para a próxima evolução.</p>
-  {{else}}
-    <p class="no-actor">Selecione um personagem para visualizar e editar a progressão.</p>
-  {{/if}}
+    <p class="formula-note">Custo: mínimo de 100 XP; acima de 10, 100 × (atributo atual − 10). Limite padrão 20; Bárbaro nível 20 tem Força e Constituição até 25; Epic Boon aplicado libera o atributo escolhido até 30.</p>
+  {{else}}<p class="no-actor">Selecione um personagem para visualizar e editar a progressão.</p>{{/if}}
 </form>
