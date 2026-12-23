@@ -58,3 +58,12 @@
 .view-only-notice{display:flex;flex-direction:column;gap:4px;background:#171a20;border:1px solid #596171;border-left:3px solid #d6b66c;border-radius:7px;padding:10px 12px;color:#fff}
 .view-only-notice span{font-size:12px;color:#c8cbd2}
 .aels-progression-form :disabled{opacity:.48!important;cursor:not-allowed!important;filter:grayscale(.35)}
+
+/* Centraliza o texto visível nos campos de seleção */
+.aels-progression-form select{
+  text-align:center !important;
+  text-align-last:center !important;
+}
+.aels-progression-form select option{
+  text-align:center;
+}
