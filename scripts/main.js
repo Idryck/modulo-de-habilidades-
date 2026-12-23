@@ -87,9 +87,15 @@ class AelsProgressionApp extends Application {
     const boonRows=boons.map(b=>({...b,options:b.eligible.map(key=>({key,label:ABILITY_LABELS[key],selected:assignments[b.id]===key}))}));
     const advances=rows.filter(r=>!r.atCap).map(r=>r.remaining);
     const canEdit=canManageProgression();
+    const macros=game.settings.get(MODULE_ID,"trainingMacros")??[];
+    const history=(game.settings.get(MODULE_ID,"trainingHistory")??[]).slice().reverse().slice(0,30);
     return {actors:actors.map(a=>({id:a.id,name:a.name,selected:a.id===this.actorId})),
       hasActor:!!actor,actorName:actor?.name??"",rows,boons:boonRows,hasBoons:boonRows.length>0,
       canEdit,viewOnly:!canEdit,
+      macros:macros.map(m=>({...m,awards:ABILITIES.filter(a=>Number(m.awards?.[a.key]??0)>0).map(a=>({label:a.label,xp:Number(m.awards[a.key])})),isMulti:ABILITIES.filter(a=>Number(m.awards?.[a.key]??0)>0).length>1})),
+      hasMacros:macros.length>0,
+      history:history.map(h=>({...h,when:new Date(h.timestamp).toLocaleString("pt-BR")})),
+      hasHistory:history.length>0,
       barbarian20:actor?barbarianLevel20(actor):false,totalXP:rows.reduce((s,r)=>s+r.xp,0),
       progressLevel:rows.reduce((s,r)=>s+Math.max(0,r.score-10),0),
       nextAdvance:advances.length?Math.min(...advances):0};
@@ -98,6 +104,11 @@ class AelsProgressionApp extends Application {
     super.activateListeners(html);
     html.find("[name='actorId']").on("change",e=>{this.actorId=e.currentTarget.value||null;this.render(true);});
     html.find("[data-action='boon-assignment']").on("change",async e=>this.saveBoonAssignment(e.currentTarget.dataset.itemId,e.currentTarget.value));
+    html.find("[data-action='save-training-macro']").on("click",async()=>this.saveTrainingMacro(html));
+    html.find("[data-action='reset-training-form']").on("click",()=>this.resetTrainingForm(html));
+    html.find("[data-action='edit-training-macro']").on("click",e=>this.editTrainingMacro(html,e.currentTarget.dataset.macroId));
+    html.find("[data-action='delete-training-macro']").on("click",async e=>this.deleteTrainingMacro(e.currentTarget.dataset.macroId));
+    html.find("[data-action='run-training-macro']").on("click",async e=>this.runTrainingMacro(e.currentTarget.dataset.macroId));
     html.find("[data-action='score']").on("change",async e=>{
       const key=e.currentTarget.dataset.key,value=Number(e.currentTarget.value);
       if(!Number.isInteger(value)||value<1){ui.notifications.warn("O atributo deve ser um inteiro positivo.");return this.render(true);}
@@ -128,6 +139,83 @@ class AelsProgressionApp extends Application {
       ui.notifications.info(`${amount} XP adicionados.`);
     });
   }
+  async saveTrainingMacro(html){
+    if(!canManageProgression()){ui.notifications.warn("Somente Mestre ou Auxiliar de Mestre pode gerenciar atividades.");return;}
+    const name=String(html.find("[name='trainingMacroName']").val()??"").trim();
+    const description=String(html.find("[name='trainingMacroDescription']").val()??"").trim();
+    const id=String(html.find("[name='trainingMacroId']").val()??"");
+    const awards={};
+    for(const a of ABILITIES){
+      const value=Number(html.find(`[name='macroXP_${a.key}']`).val()??0);
+      if(!Number.isSafeInteger(value)||value<0){ui.notifications.warn("Os valores de XP devem ser números inteiros iguais ou maiores que zero.");return;}
+      if(value>0)awards[a.key]=value;
+    }
+    if(!name){ui.notifications.warn("Informe um nome para a atividade.");return;}
+    if(!Object.keys(awards).length){ui.notifications.warn("Informe XP para pelo menos um atributo.");return;}
+    const macros=game.settings.get(MODULE_ID,"trainingMacros")??[];
+    const macro={id:id||foundry.utils.randomID(),name,description,awards,updatedAt:Date.now()};
+    const index=macros.findIndex(m=>m.id===id);
+    if(index>=0)macros[index]=macro;else macros.push(macro);
+    await game.settings.set(MODULE_ID,"trainingMacros",macros);
+    this.resetTrainingForm(html);
+    ui.notifications.info(index>=0?"Atividade atualizada.":"Atividade cadastrada.");
+    this.render(true);
+  }
+  resetTrainingForm(html){
+    html.find("[name='trainingMacroId']").val("");
+    html.find("[name='trainingMacroName']").val("");
+    html.find("[name='trainingMacroDescription']").val("");
+    for(const a of ABILITIES)html.find(`[name='macroXP_${a.key}']`).val(0);
+    html.find("[data-macro-form-title]").text("Cadastrar atividade");
+    html.find("[data-action='save-training-macro']").text("Cadastrar atividade");
+  }
+  editTrainingMacro(html,id){
+    if(!canManageProgression())return;
+    const macro=(game.settings.get(MODULE_ID,"trainingMacros")??[]).find(m=>m.id===id);
+    if(!macro)return;
+    html.find("[name='trainingMacroId']").val(macro.id);
+    html.find("[name='trainingMacroName']").val(macro.name);
+    html.find("[name='trainingMacroDescription']").val(macro.description??"");
+    for(const a of ABILITIES)html.find(`[name='macroXP_${a.key}']`).val(macro.awards?.[a.key]??0);
+    html.find("[data-macro-form-title]").text("Editar atividade");
+    html.find("[data-action='save-training-macro']").text("Salvar alterações");
+    html.find("[name='trainingMacroName']")[0]?.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+  async deleteTrainingMacro(id){
+    if(!canManageProgression())return;
+    const macros=(game.settings.get(MODULE_ID,"trainingMacros")??[]).filter(m=>m.id!==id);
+    await game.settings.set(MODULE_ID,"trainingMacros",macros);
+    ui.notifications.info("Atividade excluída.");
+    this.render(true);
+  }
+  async runTrainingMacro(id){
+    if(!canManageProgression()){ui.notifications.warn("Somente Mestre ou Auxiliar de Mestre pode executar atividades.");return;}
+    const actor=this.actor;
+    if(!actor){ui.notifications.warn("Selecione um personagem antes de executar a atividade.");return;}
+    const macro=(game.settings.get(MODULE_ID,"trainingMacros")??[]).find(m=>m.id===id);
+    if(!macro)return;
+    const state=readProgress(actor),caps={};
+    const applied=[];
+    for(const a of ABILITIES){
+      const amount=Number(macro.awards?.[a.key]??0);
+      if(!Number.isSafeInteger(amount)||amount<=0)continue;
+      const current=state.abilities[a.key];
+      const cap=maxScoreFor(actor,a.key);
+      const result=applyXP(current.score,current.xp+amount,cap);
+      state.abilities[a.key]=result;
+      applied.push({key:a.key,label:a.label,xp:amount,scoreBefore:current.score,scoreAfter:result.score});
+    }
+    if(!applied.length){ui.notifications.warn("Esta atividade não possui XP configurado.");return;}
+    await actor.update({
+      ...Object.fromEntries(ABILITIES.map(a=>[`system.abilities.${a.key}.value`,state.abilities[a.key].score])),
+      [`flags.${MODULE_ID}.progress`]:state
+    });
+    const history=game.settings.get(MODULE_ID,"trainingHistory")??[];
+    history.push({id:foundry.utils.randomID(),timestamp:Date.now(),actorId:actor.id,actorName:actor.name,macroId:macro.id,macroName:macro.name,awards:applied,userId:game.user.id,userName:game.user.name});
+    await game.settings.set(MODULE_ID,"trainingHistory",history.slice(-500));
+    ui.notifications.info(`${macro.name} aplicada a ${actor.name}: ${applied.map(a=>`+${a.xp} XP ${a.label}`).join(", ")}.`);
+    this.render(true);
+  }
   async saveBoonAssignment(itemId,key){
     const actor=this.actor;
     if(!canManageProgression()){ui.notifications.warn("Somente Mestre ou Auxiliar de Mestre pode alterar a progressão.");return this.render(true);}
@@ -156,6 +244,8 @@ class AelsProgressionApp extends Application {
 }
 Hooks.once("init",()=>{
   Handlebars.registerHelper("roundPercent",v=>Math.round(Number(v)||0));
+  game.settings.register(MODULE_ID,"trainingMacros",{name:"Atividades de treinamento",scope:"world",config:false,type:Array,default:[]});
+  game.settings.register(MODULE_ID,"trainingHistory",{name:"Histórico de treinamento",scope:"world",config:false,type:Array,default:[]});
   game.settings.registerMenu(MODULE_ID,"openProgression",{name:"Progressão de atributos",label:"Abrir progressão",
     hint:"Abre o painel interativo de progressão dos seis atributos.",icon:"fas fa-chart-line",type:AelsProgressionApp,restricted:false});
 });
