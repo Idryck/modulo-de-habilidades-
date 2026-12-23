@@ -30,6 +30,15 @@ function itemDescription(item) {
 }
 function eligibleAbilitiesForBoon(item) {
   const text=`${item.name??""} ${itemDescription(item)}`.toLocaleLowerCase("en");
+  // Alguns Epic Boons permitem escolher qualquer atributo, sem citar STR/DEX/etc.
+  const anyAbilityPatterns=[
+    /one ability score of your choice/,
+    /any ability score/,
+    /an ability score of your choice/,
+    /increase (?:one|any) ability score/,
+    /ability score of your choice/
+  ];
+  if(anyAbilityPatterns.some(pattern=>pattern.test(text)))return ABILITIES.map(a=>a.key);
   const aliases={str:["strength","força","forca"],dex:["dexterity","destreza"],con:["constitution","constituição","constituicao"],int:["intelligence","inteligência","inteligencia"],wis:["wisdom","sabedoria"],cha:["charisma","carisma"]};
   return ABILITIES.filter(a=>aliases[a.key].some(word=>text.includes(word))).map(a=>a.key);
 }
