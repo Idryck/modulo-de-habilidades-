@@ -45,9 +45,11 @@ function barbarianLevel20(actor) {
 }
 function maxScoreFor(actor,key,boons=findEpicBoons(actor),assignments=assignedBoons(actor)) {
   const unlocked=boons.some(b=>assignments[b.id]===key&&b.eligible.includes(key));
-  if(unlocked)return 30;
-  if(barbarianLevel20(actor)&&(key==="str"||key==="con"))return 25;
-  return 20;
+  let cap=20;
+  if(barbarianLevel20(actor)&&(key==="str"||key==="con"))cap=25;
+  if(unlocked)cap=30;
+  // Nunca rebaixa automaticamente um atributo que já esteja acima do novo limite.
+  return Math.max(cap,Number(actor.system?.abilities?.[key]?.value??cap));
 }
 function applyXP(score,xp,maxScore) {
   let s=Math.max(1,Math.min(maxScore,Math.round(Number(score)||10)));
