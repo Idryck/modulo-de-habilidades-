@@ -188,3 +188,31 @@
 .aels-progression-form .add-xp-controls{
   align-items:center;
 }
+
+.training-macros-panel,.training-history-panel{background:#20242d;border:1px solid #8d7445;border-radius:9px;padding:13px;display:flex;flex-direction:column;gap:10px}
+.training-macros-panel h3,.training-history-panel h3{margin:0;color:#f0d28b}
+.training-macro-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.training-macro-card{background:#292d36;border:1px solid #414653;border-radius:8px;padding:11px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.training-macro-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#fff}
+.training-multi-tag,.training-single-tag{font-size:9px;letter-spacing:.06em;border-radius:20px;padding:3px 7px;background:#344c63;color:#c9e5ff;white-space:nowrap}
+.training-single-tag{background:#55452a;color:#ffe1a0}
+.training-macro-card p{margin:0;color:#b9bdc7;font-size:12px}
+.training-awards{display:flex;flex-wrap:wrap;gap:6px}
+.training-awards span,.training-history-awards span{background:#171a20;border:1px solid #505766;border-radius:5px;padding:5px 7px;color:#d7dbe3;font-size:11px}
+.training-awards b{color:#f0d28b}
+.training-macro-actions,.training-editor-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.training-macro-actions button,.training-editor-actions button{background:#a77d32;color:#fff;border:0;border-radius:6px;padding:7px 10px;cursor:pointer}
+.training-macro-actions .subtle-action,.training-editor-actions .subtle-action{background:#343a46;border:1px solid #596171}
+.training-macro-actions .danger-action{color:#ffc1bd}
+.training-macro-editor{border-top:1px solid #505766;padding-top:12px;display:flex;flex-direction:column;gap:9px}
+.training-macro-editor h4{margin:0;color:#d6b66c}
+.training-macro-editor>label{display:flex;flex-direction:column;gap:5px;color:#c8cbd2;font-size:12px}
+.training-macro-editor input{background:#000!important;color:#fff!important;border:1px solid #596171;border-radius:6px;padding:8px;min-width:0}
+.training-editor-hint{margin:0;color:#aeb4c0;font-size:11px}
+.training-xp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.training-xp-grid label{display:flex;flex-direction:column;gap:5px;color:#c8cbd2;font-size:12px}
+.training-history-list{display:flex;flex-direction:column;gap:7px;max-height:300px;overflow:auto}
+.training-history-entry{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px;border-bottom:1px solid #414653;color:#eee;font-size:12px}
+.training-history-entry small{display:block;color:#aeb4c0;margin-top:3px}
+.training-history-awards{display:flex;flex-wrap:wrap;gap:5px}
+@media(max-width:650px){.training-macro-list{grid-template-columns:1fr}.training-xp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.training-history-entry{align-items:flex-start;flex-direction:column}}
