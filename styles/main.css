@@ -223,3 +223,13 @@
 .training-history-pagination button{background:#343a46;color:#fff;border:1px solid #596171;border-radius:6px;padding:6px 10px;cursor:pointer}
 .training-history-pagination button:disabled{opacity:.4;cursor:not-allowed}
 @media(max-width:600px){.training-history-pagination{align-items:flex-start;flex-direction:column}}
+
+/* O seletor de Epic Boon usa exatamente as mesmas dimensões dos demais selects */
+.aels-progression-form .boon-row select{
+  height:38px;min-height:38px;box-sizing:border-box;
+  padding:7px 34px 7px 12px !important;line-height:1.35;font-size:14px;
+  text-align:center !important;text-align-last:center !important;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background-color:#000 !important;color:#fff !important;
+  border:1px solid #596171;border-radius:6px;width:100%;
+}
