@@ -71,11 +71,8 @@
 
 
 
-/* Efeito arcano experimental — símbolos e partículas com 70% de opacidade */
-#aels-progression-window{
-  min-height:760px;
-  height: min(88vh, 1050px) !important;
-}
+
+/* Efeito arcano: fundo preto, partículas individuais sem padrões geométricos */
 #aels-progression-window .window-content{
   min-height:710px;
   height:calc(88vh - 46px);
@@ -84,7 +81,7 @@
   isolation:isolate;
   overflow-y:auto;
   overflow-x:hidden;
-  background-color:#12141c;
+  background:#000 !important;
 }
 #aels-progression-window .window-content::before,
 #aels-progression-window .window-content::after{
@@ -96,29 +93,24 @@
   background-repeat:repeat;
 }
 #aels-progression-window .window-content::before{
-  opacity:.70;
+  opacity:.42;
   background-image:
     radial-gradient(circle,rgba(255,248,220,1) 0 2px,rgba(255,210,115,.85) 3px,transparent 7px),
     radial-gradient(circle,rgba(255,255,255,1) 0 1.6px,rgba(180,218,255,.65) 2px,transparent 6px),
     radial-gradient(ellipse at center,rgba(120,205,255,.85) 0 2px,transparent 7px),
-    radial-gradient(ellipse at center,rgba(255,215,140,.9) 0 3px,transparent 8px),
-    linear-gradient(45deg,transparent 43%,rgba(255,245,210,.95) 49%,rgba(255,245,210,.95) 51%,transparent 57%),
-    linear-gradient(-45deg,transparent 43%,rgba(255,245,210,.95) 49%,rgba(255,245,210,.95) 51%,transparent 57%);
-  background-size:113px 151px,173px 197px,227px 251px,307px 283px,17px 17px,17px 17px;
-  background-position:15px 20px,70px 90px,125px 40px,180px 130px,0 0,0 0;
+    radial-gradient(ellipse at center,rgba(255,215,140,.9) 0 3px,transparent 8px);
+  background-size:113px 151px,173px 197px,227px 251px,307px 283px;
+  background-position:15px 20px,70px 90px,125px 40px,180px 130px;
   animation:aels-arcane-rise-one 15s linear infinite;
 }
 #aels-progression-window .window-content::after{
-  opacity:.70;
+  opacity:.38;
   background-image:
-    /* flocos de neve estilizados */
     radial-gradient(ellipse 1.5px 9px at 50% 50%,rgba(210,239,255,1) 80%,transparent 100%),
     radial-gradient(ellipse 9px 1.5px at 50% 50%,rgba(210,239,255,1) 80%,transparent 100%),
     radial-gradient(ellipse 1.5px 9px at 50% 50%,rgba(210,239,255,.9) 80%,transparent 100%),
     radial-gradient(ellipse 9px 1.5px at 50% 50%,rgba(210,239,255,.9) 80%,transparent 100%),
-    /* gotas de água */
     radial-gradient(ellipse 4px 7px at 50% 50%,rgba(125,211,255,1) 0 55%,rgba(125,211,255,.2) 75%,transparent 100%),
-    /* pequenos núcleos luminosos */
     radial-gradient(circle,rgba(255,235,175,1) 0 2px,rgba(255,190,90,.8) 3px,transparent 8px);
   background-size:83px 83px,83px 83px,131px 131px,131px 131px,149px 177px,191px 211px;
   background-position:0 0,0 0,35px 50px,35px 50px,60px 100px,100px 30px;
@@ -128,13 +120,39 @@
   position:relative;
   z-index:1;
 }
+.actor-picker{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:nowrap;
+}
+.actor-picker select{
+  flex:1 1 420px;
+  width:100%;
+  min-width:0;
+  max-width:560px;
+  height:38px;
+  box-sizing:border-box;
+  padding:7px 34px 7px 12px !important;
+  line-height:1.35;
+  font-size:14px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  text-align:center !important;
+  text-align-last:center !important;
+}
 @keyframes aels-arcane-rise-one{
-  from{background-position:15px 20px,70px 90px,125px 40px,180px 130px,0 0,0 0}
-  to{background-position:15px -680px,70px -570px,125px -790px,180px -630px,0 -300px,0 -300px}
+  from{background-position:15px 20px,70px 90px,125px 40px,180px 130px}
+  to{background-position:15px -680px,70px -570px,125px -790px,180px -630px}
 }
 @keyframes aels-arcane-rise-two{
   from{background-position:0 0,0 0,35px 50px,35px 50px,60px 100px,100px 30px}
   to{background-position:0 -500px,0 -500px,35px -650px,35px -650px,60px -720px,100px -610px}
+}
+@media(max-width:600px){
+  .actor-picker{flex-wrap:wrap}
+  .actor-picker select{flex-basis:100%;max-width:none}
 }
 @media(prefers-reduced-motion:reduce){
   #aels-progression-window .window-content::before,
