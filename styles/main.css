@@ -67,3 +67,48 @@
 .aels-progression-form select option{
   text-align:center;
 }
+
+
+/* Partículas discretas ascendentes no painel de progressão */
+#aels-progression-window .window-content{
+  position:relative;
+  isolation:isolate;
+}
+#aels-progression-window .window-content::before,
+#aels-progression-window .window-content::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  opacity:.13;
+  background-repeat:repeat;
+  mix-blend-mode:screen;
+}
+#aels-progression-window .window-content::before{
+  background-image:
+    radial-gradient(circle, rgba(238,207,139,.95) 0 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(255,255,255,.8) 0 1px, transparent 1.7px),
+    radial-gradient(circle, rgba(196,154,69,.9) 0 1.3px, transparent 2px);
+  background-size:137px 173px, 211px 239px, 283px 307px;
+  background-position:17px 30px, 83px 120px, 140px 70px;
+  animation:aels-particles-rise 24s linear infinite;
+}
+#aels-progression-window .window-content::after{
+  opacity:.08;
+  background-image:
+    radial-gradient(circle, rgba(238,207,139,.9) 0 1.5px, transparent 2.3px),
+    radial-gradient(circle, rgba(255,255,255,.75) 0 1px, transparent 1.8px);
+  background-size:191px 227px, 317px 281px;
+  background-position:45px 90px, 160px 20px;
+  animation:aels-particles-rise 34s linear infinite;
+  animation-delay:-13s;
+}
+@keyframes aels-particles-rise{
+  from{background-position:17px 30px,83px 120px,140px 70px}
+  to{background-position:17px -520px,83px -400px,140px -610px}
+}
+@media(prefers-reduced-motion:reduce){
+  #aels-progression-window .window-content::before,
+  #aels-progression-window .window-content::after{animation:none}
+}
