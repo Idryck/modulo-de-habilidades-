@@ -66,7 +66,7 @@ function applyXP(score,xp,maxScore) {
 }
 
 class AelsProgressionApp extends Application {
-  constructor(options={}){super(options);this.actorId=options.actorId??game.user.character?.id??null;}
+  constructor(options={}){super(options);this.actorId=options.actorId??game.user.character?.id??null;this.historyPage=0;}
   static get defaultOptions(){return foundry.utils.mergeObject(super.defaultOptions,{
     id:"aels-progression-window",title:"Ael's Progression System",
     template:`modules/${MODULE_ID}/templates/progression.hbs`,
@@ -88,14 +88,19 @@ class AelsProgressionApp extends Application {
     const advances=rows.filter(r=>!r.atCap).map(r=>r.remaining);
     const canEdit=canManageProgression();
     const macros=game.settings.get(MODULE_ID,"trainingMacros")??[];
-    const history=(game.settings.get(MODULE_ID,"trainingHistory")??[]).slice().reverse().slice(0,30);
+    const allHistory=(game.settings.get(MODULE_ID,"trainingHistory")??[]).slice().reverse();
+    const historyPageSize=20;
+    const historyPageCount=Math.max(1,Math.ceil(allHistory.length/historyPageSize));
+    this.historyPage=Math.max(0,Math.min(this.historyPage,historyPageCount-1));
+    const history=allHistory.slice(this.historyPage*historyPageSize,(this.historyPage+1)*historyPageSize);
     return {actors:actors.map(a=>({id:a.id,name:a.name,selected:a.id===this.actorId})),
       hasActor:!!actor,actorName:actor?.name??"",rows,boons:boonRows,hasBoons:boonRows.length>0,
       canEdit,viewOnly:!canEdit,
       macros:macros.map(m=>({...m,awards:ABILITIES.filter(a=>Number(m.awards?.[a.key]??0)>0).map(a=>({label:a.label,xp:Number(m.awards[a.key])})),isMulti:ABILITIES.filter(a=>Number(m.awards?.[a.key]??0)>0).length>1})),
       hasMacros:macros.length>0,
       history:history.map(h=>({...h,when:new Date(h.timestamp).toLocaleString("pt-BR")})),
-      hasHistory:history.length>0,
+      hasHistory:allHistory.length>0,historyPage:this.historyPage,historyPageCount,historyTotal:allHistory.length,
+      historyHasPrevious:this.historyPage>0,historyHasNext:this.historyPage<historyPageCount-1,
       barbarian20:actor?barbarianLevel20(actor):false,totalXP:rows.reduce((s,r)=>s+r.xp,0),
       progressLevel:rows.reduce((s,r)=>s+Math.max(0,r.score-10),0),
       nextAdvance:advances.length?Math.min(...advances):0};
@@ -109,6 +114,8 @@ class AelsProgressionApp extends Application {
     html.find("[data-action='edit-training-macro']").on("click",e=>this.editTrainingMacro(html,e.currentTarget.dataset.macroId));
     html.find("[data-action='delete-training-macro']").on("click",async e=>this.deleteTrainingMacro(e.currentTarget.dataset.macroId));
     html.find("[data-action='run-training-macro']").on("click",async e=>this.runTrainingMacro(e.currentTarget.dataset.macroId));
+    html.find("[data-action='history-previous']").on("click",()=>{if(this.historyPage>0){this.historyPage--;this.render(true);}});
+    html.find("[data-action='history-next']").on("click",()=>{this.historyPage++;this.render(true);});
     html.find("[data-action='score']").on("change",async e=>{
       const key=e.currentTarget.dataset.key,value=Number(e.currentTarget.value);
       if(!Number.isInteger(value)||value<1){ui.notifications.warn("O atributo deve ser um inteiro positivo.");return this.render(true);}
@@ -213,6 +220,7 @@ class AelsProgressionApp extends Application {
     const history=game.settings.get(MODULE_ID,"trainingHistory")??[];
     history.push({id:foundry.utils.randomID(),timestamp:Date.now(),actorId:actor.id,actorName:actor.name,macroId:macro.id,macroName:macro.name,awards:applied,userId:game.user.id,userName:game.user.name});
     await game.settings.set(MODULE_ID,"trainingHistory",history.slice(-500));
+    this.historyPage=0;
     ui.notifications.info(`${macro.name} aplicada a ${actor.name}: ${applied.map(a=>`+${a.xp} XP ${a.label}`).join(", ")}.`);
     this.render(true);
   }
