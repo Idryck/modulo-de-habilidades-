@@ -158,3 +158,33 @@
   #aels-progression-window .window-content::before,
   #aels-progression-window .window-content::after{animation:none}
 }
+
+
+/* Padroniza os seletores do painel: personagem e adição de XP */
+.aels-progression-form .actor-picker select,
+.aels-progression-form .add-xp-controls select{
+  height:38px;
+  min-height:38px;
+  box-sizing:border-box;
+  padding:7px 34px 7px 12px !important;
+  line-height:1.35;
+  font-size:14px;
+  text-align:center !important;
+  text-align-last:center !important;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  background-color:#000 !important;
+  color:#fff !important;
+  border:1px solid #596171;
+  border-radius:6px;
+}
+.aels-progression-form .add-xp-controls select{
+  width:100%;
+  min-width:0;
+  max-width:none;
+  flex:1 1 0;
+}
+.aels-progression-form .add-xp-controls{
+  align-items:center;
+}
