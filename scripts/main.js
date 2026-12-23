@@ -152,18 +152,39 @@ Hooks.once("init",()=>{
   });
 });
 
+Hooks.on("renderActorDirectory",(app,html)=>{
+  // Foundry V14 pode entregar o elemento DOM ou um wrapper jQuery.
+  const root=html?.[0] ?? html;
+  if(!root?.querySelector || root.querySelector(".aels-progression-open")) return;
+
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="aels-progression-open";
+  button.innerHTML='<i class="fas fa-chart-line"></i> Progressão';
+  button.addEventListener("click",()=>{
+    const actorId=game.user.character?.id ?? null;
+    new AelsProgressionApp({actorId}).render(true);
+  });
+
+  // Tenta a barra nativa do diretório; se o tema a alterar, cria uma
+  // pequena faixa própria antes da lista de atores.
+  const header=root.querySelector(".directory-header");
+  const actions=root.querySelector(".header-actions");
+  if(actions) {
+    actions.appendChild(button);
+  } else if(header) {
+    header.appendChild(button);
+  } else {
+    const list=root.querySelector(".directory-list, .directory-items");
+    const host=list?.parentElement ?? root.querySelector(".window-content") ?? root;
+    const bar=document.createElement("div");
+    bar.className="aels-progression-toolbar";
+    bar.appendChild(button);
+    if(list && list.parentElement===host) host.insertBefore(bar,list);
+    else host.prepend(bar);
+  }
+});
+
 Hooks.once("ready",()=>{
   console.log(`${MODULE_ID} | carregado para Foundry VTT V14.`);
-  Hooks.on("renderActorDirectory",(app,html)=>{
-    const root=html?.[0]??html;
-    if(!root?.querySelector||root.querySelector(".aels-progression-open"))return;
-    const header=root.querySelector(".header-actions")||root.querySelector(".directory-header");
-    if(!header)return;
-    const button=document.createElement("button");
-    button.type="button";
-    button.className="aels-progression-open";
-    button.innerHTML='<i class="fas fa-chart-line"></i> Progressão';
-    button.addEventListener("click",()=>new AelsProgressionApp().render(true));
-    header.appendChild(button);
-  });
 });
