@@ -47,7 +47,60 @@
         </article>
       {{/each}}
     </section>
-    <section class="add-xp-panel"><h3>Adicionar XP de treinamento</h3>
+    <section class="training-macros-panel">
+      <h3>Biblioteca de atividades de treinamento</h3>
+      <p class="formula-note">Crie atividades com XP para um ou vários atributos. Selecione o personagem acima e execute uma atividade para conceder todos os XP configurados de uma só vez.</p>
+      {{#if hasMacros}}
+        <div class="training-macro-list">
+          {{#each macros}}
+            <article class="training-macro-card">
+              <div class="training-macro-heading"><strong>{{name}}</strong>{{#if isMulti}}<span class="training-multi-tag">MULTI-XP</span>{{else}}<span class="training-single-tag">XP SIMPLES</span>{{/if}}</div>
+              {{#if description}}<p>{{description}}</p>{{/if}}
+              <div class="training-awards">{{#each awards}}<span>{{label}} <b>+{{xp}} XP</b></span>{{/each}}</div>
+              <div class="training-macro-actions">
+                <button type="button" data-action="run-training-macro" data-macro-id="{{id}}" {{#unless ../canEdit}}disabled{{/unless}}>Executar para {{../actorName}}</button>
+                {{#if ../canEdit}}
+                  <button type="button" class="subtle-action" data-action="edit-training-macro" data-macro-id="{{id}}">Editar</button>
+                  <button type="button" class="subtle-action danger-action" data-action="delete-training-macro" data-macro-id="{{id}}">Excluir</button>
+                {{/if}}
+              </div>
+            </article>
+          {{/each}}
+        </div>
+      {{else}}<p class="formula-note">Nenhuma atividade cadastrada ainda.</p>{{/if}}
+      {{#if canEdit}}
+        <div class="training-macro-editor">
+          <h4 data-macro-form-title>Cadastrar atividade</h4>
+          <input type="hidden" name="trainingMacroId">
+          <label>Nome da atividade<input type="text" name="trainingMacroName" placeholder="Ex.: Treinamento de combate"></label>
+          <label>Descrição (opcional)<input type="text" name="trainingMacroDescription" placeholder="Descreva a atividade"></label>
+          <p class="training-editor-hint">Defina o XP de cada atributo. Deixe zero os atributos que não recebem XP. Mais de um atributo cria uma atividade Multi-XP.</p>
+          <div class="training-xp-grid">
+            {{#each rows}}
+              <label>{{label}}<input type="number" min="0" step="1" name="macroXP_{{key}}" value="0"></label>
+            {{/each}}
+          </div>
+          <div class="training-editor-actions">
+            <button type="button" data-action="save-training-macro">Cadastrar atividade</button>
+            <button type="button" class="subtle-action" data-action="reset-training-form">Limpar</button>
+          </div>
+        </div>
+      {{/if}}
+    </section>
+    <section class="training-history-panel">
+      <h3>Histórico de treinamento</h3>
+      {{#if hasHistory}}
+        <div class="training-history-list">
+          {{#each history}}
+            <article class="training-history-entry">
+              <div><strong>{{actorName}}</strong> — {{macroName}}<small>{{when}} · por {{userName}}</small></div>
+              <div class="training-history-awards">{{#each awards}}<span>+{{xp}} {{label}}</span>{{/each}}</div>
+            </article>
+          {{/each}}
+        </div>
+      {{else}}<p class="formula-note">Nenhuma atividade executada ainda.</p>{{/if}}
+    </section>
+    <section class="add-xp-panel"><h3>Adicionar XP manualmente</h3>
       <div class="add-xp-controls">
         <select name="xpAbility" {{#unless canEdit}}disabled{{/unless}}>{{#each rows}}<option value="{{key}}" {{#if atCap}}disabled{{/if}}>{{label}}{{#if atCap}} — limite atingido{{/if}}</option>{{/each}}</select>
         <input type="number" name="xpAmount" min="1" step="1" placeholder="Quantidade de XP" {{#unless canEdit}}disabled{{/unless}}>
