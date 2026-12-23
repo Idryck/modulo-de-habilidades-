@@ -21,7 +21,7 @@
         {{#each boons}}
           <div class="boon-row"><div class="boon-name">{{name}}</div>
             {{#if options.length}}
-              <label>Barreira rompida<select data-action="boon-assignment" data-item-id="{{id}}" {{#unless canEdit}}disabled{{/unless}}>
+              <label>Barreira rompida<select data-action="boon-assignment" data-item-id="{{id}}" {{#unless ../canEdit}}disabled{{/unless}}>
                 <option value="">Não aplicado</option>
                 {{#each options}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
               </select></label>
