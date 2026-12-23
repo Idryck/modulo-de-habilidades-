@@ -70,54 +70,71 @@
 
 
 
-/* Partículas mágicas brilhantes: camada decorativa atrás do conteúdo */
+
+/* Efeito arcano experimental — símbolos e partículas com 70% de opacidade */
+#aels-progression-window{
+  min-height:760px;
+  height: min(88vh, 1050px) !important;
+}
 #aels-progression-window .window-content{
+  min-height:710px;
+  height:calc(88vh - 46px);
+  max-height:1050px;
   position:relative;
   isolation:isolate;
-  overflow:hidden;
+  overflow-y:auto;
+  overflow-x:hidden;
+  background-color:#12141c;
 }
 #aels-progression-window .window-content::before,
 #aels-progression-window .window-content::after{
   content:"";
   position:absolute;
-  inset:-35% 0;
+  inset:-20% 0;
   pointer-events:none;
   z-index:0;
   background-repeat:repeat;
 }
 #aels-progression-window .window-content::before{
-  opacity:.42;
+  opacity:.70;
   background-image:
-    radial-gradient(circle,rgba(255,231,174,1) 0 1.5px,rgba(255,196,91,.65) 2px,transparent 4px),
-    radial-gradient(circle,rgba(255,255,255,.95) 0 1px,transparent 3px),
-    radial-gradient(ellipse,rgba(255,211,126,.9) 0 1px,transparent 3px),
-    linear-gradient(45deg,transparent 46%,rgba(255,226,164,.8) 49%,rgba(255,226,164,.8) 51%,transparent 54%),
-    linear-gradient(-45deg,transparent 46%,rgba(255,226,164,.8) 49%,rgba(255,226,164,.8) 51%,transparent 54%);
-  background-size:137px 173px,211px 239px,89px 127px,19px 19px,19px 19px;
-  background-position:17px 30px,83px 120px,44px 70px,0 0,0 0;
-  animation:aels-spark-rise-a 18s linear infinite;
+    radial-gradient(circle,rgba(255,248,220,1) 0 2px,rgba(255,210,115,.85) 3px,transparent 7px),
+    radial-gradient(circle,rgba(255,255,255,1) 0 1.6px,rgba(180,218,255,.65) 2px,transparent 6px),
+    radial-gradient(ellipse at center,rgba(120,205,255,.85) 0 2px,transparent 7px),
+    radial-gradient(ellipse at center,rgba(255,215,140,.9) 0 3px,transparent 8px),
+    linear-gradient(45deg,transparent 43%,rgba(255,245,210,.95) 49%,rgba(255,245,210,.95) 51%,transparent 57%),
+    linear-gradient(-45deg,transparent 43%,rgba(255,245,210,.95) 49%,rgba(255,245,210,.95) 51%,transparent 57%);
+  background-size:113px 151px,173px 197px,227px 251px,307px 283px,17px 17px,17px 17px;
+  background-position:15px 20px,70px 90px,125px 40px,180px 130px,0 0,0 0;
+  animation:aels-arcane-rise-one 15s linear infinite;
 }
 #aels-progression-window .window-content::after{
-  opacity:.26;
+  opacity:.70;
   background-image:
-    radial-gradient(circle,rgba(255,244,211,1) 0 2px,rgba(255,190,82,.55) 3px,transparent 7px),
-    radial-gradient(circle,rgba(255,255,255,.95) 0 1.5px,transparent 4px),
-    radial-gradient(ellipse,rgba(230,184,105,.95) 0 2px,transparent 5px);
-  background-size:223px 257px,157px 191px,103px 149px;
-  background-position:35px 80px,120px 20px,70px 110px;
-  animation:aels-spark-rise-b 27s linear infinite;
+    /* flocos de neve estilizados */
+    radial-gradient(ellipse 1.5px 9px at 50% 50%,rgba(210,239,255,1) 80%,transparent 100%),
+    radial-gradient(ellipse 9px 1.5px at 50% 50%,rgba(210,239,255,1) 80%,transparent 100%),
+    radial-gradient(ellipse 1.5px 9px at 50% 50%,rgba(210,239,255,.9) 80%,transparent 100%),
+    radial-gradient(ellipse 9px 1.5px at 50% 50%,rgba(210,239,255,.9) 80%,transparent 100%),
+    /* gotas de água */
+    radial-gradient(ellipse 4px 7px at 50% 50%,rgba(125,211,255,1) 0 55%,rgba(125,211,255,.2) 75%,transparent 100%),
+    /* pequenos núcleos luminosos */
+    radial-gradient(circle,rgba(255,235,175,1) 0 2px,rgba(255,190,90,.8) 3px,transparent 8px);
+  background-size:83px 83px,83px 83px,131px 131px,131px 131px,149px 177px,191px 211px;
+  background-position:0 0,0 0,35px 50px,35px 50px,60px 100px,100px 30px;
+  animation:aels-arcane-rise-two 23s linear infinite;
 }
 #aels-progression-window .aels-progression-form{
   position:relative;
   z-index:1;
 }
-@keyframes aels-spark-rise-a{
-  from{background-position:17px 30px,83px 120px,44px 70px,0 0,0 0}
-  to{background-position:17px -520px,83px -400px,44px -610px,0 -260px,0 -260px}
+@keyframes aels-arcane-rise-one{
+  from{background-position:15px 20px,70px 90px,125px 40px,180px 130px,0 0,0 0}
+  to{background-position:15px -680px,70px -570px,125px -790px,180px -630px,0 -300px,0 -300px}
 }
-@keyframes aels-spark-rise-b{
-  from{background-position:35px 80px,120px 20px,70px 110px}
-  to{background-position:35px -650px,120px -480px,70px -720px}
+@keyframes aels-arcane-rise-two{
+  from{background-position:0 0,0 0,35px 50px,35px 50px,60px 100px,100px 30px}
+  to{background-position:0 -500px,0 -500px,35px -650px,35px -650px,60px -720px,100px -610px}
 }
 @media(prefers-reduced-motion:reduce){
   #aels-progression-window .window-content::before,
