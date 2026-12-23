@@ -22,5 +22,5 @@
 .add-xp-controls{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
 .add-xp-controls button{background:#a77d32;color:#fff;border:0;border-radius:6px;padding:7px 12px;cursor:pointer}
 .formula-note,.no-actor{color:#aeb4c0;font-size:11px;margin:0}
-.aels-progression-open{margin-left:6px}
+.aels-progression-open{margin:6px;padding:6px 10px;cursor:pointer}.aels-progression-toolbar{padding:6px 0;border-bottom:1px solid #444}
 @media(max-width:600px){.aels-summary{grid-template-columns:1fr}.ability-grid{grid-template-columns:1fr}.add-xp-controls{grid-template-columns:1fr}}
