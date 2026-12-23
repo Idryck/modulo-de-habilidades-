@@ -1,0 +1,25 @@
+{
+  "id": "aels-progression-system",
+  "title": "Ael's Progression System",
+  "description": "Painel de progressão individual dos seis atributos para D&D 5e.",
+  "version": "1.0.1",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.365"
+  },
+  "authors": [
+    {
+      "name": "Ael's Progression System"
+    }
+  ],
+  "systems": [
+    "dnd5e"
+  ],
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "styles": [
+    "styles/main.css"
+  ],
+  "download": "https://github.com/Idryck/modulo-de-habilidades-/archive/refs/heads/main.zip"
+}
