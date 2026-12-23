@@ -7,6 +7,12 @@ const ABILITIES = [
 const ABILITY_LABELS = Object.fromEntries(ABILITIES.map(a=>[a.key,a.label]));
 const costFor = score => Math.max(100, (Number(score)-10)*100);
 
+// Foundry: Player/Trusted não editam; Assistant GM e GM podem gerenciar.
+function canManageProgression() {
+  const assistantRole=CONST.USER_ROLES.ASSISTANT;
+  return game.user.isGM || game.user.role>=assistantRole;
+}
+
 function readProgress(actor) {
   const saved=actor.getFlag(MODULE_ID,"progress") ?? {};
   const abilities={};
@@ -80,8 +86,10 @@ class AelsProgressionApp extends Application {
     }):[];
     const boonRows=boons.map(b=>({...b,options:b.eligible.map(key=>({key,label:ABILITY_LABELS[key],selected:assignments[b.id]===key}))}));
     const advances=rows.filter(r=>!r.atCap).map(r=>r.remaining);
+    const canEdit=canManageProgression();
     return {actors:actors.map(a=>({id:a.id,name:a.name,selected:a.id===this.actorId})),
       hasActor:!!actor,actorName:actor?.name??"",rows,boons:boonRows,hasBoons:boonRows.length>0,
+      canEdit,viewOnly:!canEdit,
       barbarian20:actor?barbarianLevel20(actor):false,totalXP:rows.reduce((s,r)=>s+r.xp,0),
       progressLevel:rows.reduce((s,r)=>s+Math.max(0,r.score-10),0),
       nextAdvance:advances.length?Math.min(...advances):0};
@@ -121,7 +129,9 @@ class AelsProgressionApp extends Application {
     });
   }
   async saveBoonAssignment(itemId,key){
-    const actor=this.actor;if(!actor||(!game.user.isGM&&!actor.isOwner))return;
+    const actor=this.actor;
+    if(!canManageProgression()){ui.notifications.warn("Somente Mestre ou Auxiliar de Mestre pode alterar a progressão.");return this.render(true);}
+    if(!actor)return;
     const boon=findEpicBoons(actor).find(b=>b.id===itemId);
     if(!boon){ui.notifications.warn("Esse Epic Boon não foi encontrado na ficha.");return this.render(true);}
     const assignments=assignedBoons(actor);
@@ -134,7 +144,7 @@ class AelsProgressionApp extends Application {
   }
   async saveAbility(key,newScore=null,newXP=null){
     const actor=this.actor;if(!actor)return;
-    if(!game.user.isGM&&!actor.isOwner){ui.notifications.error("Você não tem permissão para editar este personagem.");return;}
+    if(!canManageProgression()){ui.notifications.warn("Somente Mestre ou Auxiliar de Mestre pode alterar a progressão.");return this.render(true);}
     if(!ABILITIES.some(a=>a.key===key))return;
     const state=readProgress(actor),current=state.abilities[key],cap=maxScoreFor(actor,key);
     const requestedScore=newScore??current.score;
