@@ -69,44 +69,55 @@
 }
 
 
-/* Partículas discretas ascendentes no painel de progressão */
+
+/* Partículas mágicas brilhantes: camada decorativa atrás do conteúdo */
 #aels-progression-window .window-content{
   position:relative;
   isolation:isolate;
+  overflow:hidden;
 }
 #aels-progression-window .window-content::before,
 #aels-progression-window .window-content::after{
   content:"";
   position:absolute;
-  inset:0;
-  z-index:2;
+  inset:-35% 0;
   pointer-events:none;
-  opacity:.13;
+  z-index:0;
   background-repeat:repeat;
-  mix-blend-mode:screen;
 }
 #aels-progression-window .window-content::before{
+  opacity:.42;
   background-image:
-    radial-gradient(circle, rgba(238,207,139,.95) 0 1px, transparent 1.8px),
-    radial-gradient(circle, rgba(255,255,255,.8) 0 1px, transparent 1.7px),
-    radial-gradient(circle, rgba(196,154,69,.9) 0 1.3px, transparent 2px);
-  background-size:137px 173px, 211px 239px, 283px 307px;
-  background-position:17px 30px, 83px 120px, 140px 70px;
-  animation:aels-particles-rise 24s linear infinite;
+    radial-gradient(circle,rgba(255,231,174,1) 0 1.5px,rgba(255,196,91,.65) 2px,transparent 4px),
+    radial-gradient(circle,rgba(255,255,255,.95) 0 1px,transparent 3px),
+    radial-gradient(ellipse,rgba(255,211,126,.9) 0 1px,transparent 3px),
+    linear-gradient(45deg,transparent 46%,rgba(255,226,164,.8) 49%,rgba(255,226,164,.8) 51%,transparent 54%),
+    linear-gradient(-45deg,transparent 46%,rgba(255,226,164,.8) 49%,rgba(255,226,164,.8) 51%,transparent 54%);
+  background-size:137px 173px,211px 239px,89px 127px,19px 19px,19px 19px;
+  background-position:17px 30px,83px 120px,44px 70px,0 0,0 0;
+  animation:aels-spark-rise-a 18s linear infinite;
 }
 #aels-progression-window .window-content::after{
-  opacity:.08;
+  opacity:.26;
   background-image:
-    radial-gradient(circle, rgba(238,207,139,.9) 0 1.5px, transparent 2.3px),
-    radial-gradient(circle, rgba(255,255,255,.75) 0 1px, transparent 1.8px);
-  background-size:191px 227px, 317px 281px;
-  background-position:45px 90px, 160px 20px;
-  animation:aels-particles-rise 34s linear infinite;
-  animation-delay:-13s;
+    radial-gradient(circle,rgba(255,244,211,1) 0 2px,rgba(255,190,82,.55) 3px,transparent 7px),
+    radial-gradient(circle,rgba(255,255,255,.95) 0 1.5px,transparent 4px),
+    radial-gradient(ellipse,rgba(230,184,105,.95) 0 2px,transparent 5px);
+  background-size:223px 257px,157px 191px,103px 149px;
+  background-position:35px 80px,120px 20px,70px 110px;
+  animation:aels-spark-rise-b 27s linear infinite;
 }
-@keyframes aels-particles-rise{
-  from{background-position:17px 30px,83px 120px,140px 70px}
-  to{background-position:17px -520px,83px -400px,140px -610px}
+#aels-progression-window .aels-progression-form{
+  position:relative;
+  z-index:1;
+}
+@keyframes aels-spark-rise-a{
+  from{background-position:17px 30px,83px 120px,44px 70px,0 0,0 0}
+  to{background-position:17px -520px,83px -400px,44px -610px,0 -260px,0 -260px}
+}
+@keyframes aels-spark-rise-b{
+  from{background-position:35px 80px,120px 20px,70px 110px}
+  to{background-position:35px -650px,120px -480px,70px -720px}
 }
 @media(prefers-reduced-motion:reduce){
   #aels-progression-window .window-content::before,
