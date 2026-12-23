@@ -24,3 +24,12 @@
 .formula-note,.no-actor{color:#aeb4c0;font-size:11px;margin:0}
 .aels-progression-open{margin:6px;padding:6px 10px;cursor:pointer}.aels-progression-toolbar{padding:6px 0;border-bottom:1px solid #444}
 @media(max-width:600px){.aels-summary{grid-template-columns:1fr}.ability-grid{grid-template-columns:1fr}.add-xp-controls{grid-template-columns:1fr}}
+
+.boon-panel{background:#20242d;border:1px solid #8d7445;border-radius:9px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.boon-panel h3{margin:0;color:#f0d28b}
+.boon-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,260px);align-items:center;gap:12px;padding:8px 0;border-top:1px solid #414653}
+.boon-name{font-weight:600;color:#eee}
+.boon-row label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#c8cbd2}
+.boon-row select{background:#171a20;color:#fff;border:1px solid #596171;border-radius:5px;padding:7px;min-width:0}
+.ability-card input:disabled,.progress-slider:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:600px){.boon-row{grid-template-columns:1fr}}
