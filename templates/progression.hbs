@@ -11,6 +11,9 @@
     </select>
   </div>
   {{#if hasActor}}
+    {{#if viewOnly}}
+      <div class="view-only-notice"><strong>Modo de visualização</strong><span>Somente Mestre ou Auxiliar de Mestre pode alterar atributos, XP e Epic Boons.</span></div>
+    {{/if}}
     <section class="boon-panel">
       <h3>Barreiras de atributos — Epic Boons</h3>
       {{#if hasBoons}}
@@ -18,7 +21,7 @@
         {{#each boons}}
           <div class="boon-row"><div class="boon-name">{{name}}</div>
             {{#if options.length}}
-              <label>Barreira rompida<select data-action="boon-assignment" data-item-id="{{id}}">
+              <label>Barreira rompida<select data-action="boon-assignment" data-item-id="{{id}}" {{#unless canEdit}}disabled{{/unless}}>
                 <option value="">Não aplicado</option>
                 {{#each options}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
               </select></label>
@@ -34,21 +37,21 @@
         <article class="ability-card">
           <header><h3>{{label}}</h3><span class="next-score">Próximo: {{nextScore}}</span></header>
           <div class="ability-fields">
-            <label>Valor atual<input type="number" min="1" max="{{cap}}" step="1" value="{{score}}" data-action="score" data-key="{{key}}"></label>
-            <label>XP acumulado<input type="number" min="0" step="1" value="{{xp}}" data-action="xp" data-key="{{key}}" {{#if atCap}}disabled{{/if}}></label>
+            <label>Valor atual<input type="number" min="1" max="{{cap}}" step="1" value="{{score}}" data-action="score" data-key="{{key}}" {{#unless ../canEdit}}disabled{{/unless}}></label>
+            <label>XP acumulado<input type="number" min="0" step="1" value="{{xp}}" data-action="xp" data-key="{{key}}" {{#if atCap}}disabled{{/if}} {{#unless ../canEdit}}disabled{{/unless}}></label>
           </div>
           <div class="progress-label"><span>{{xp}} / {{needed}} XP</span><strong data-percent="{{key}}">{{roundPercent percent}}%</strong></div>
           <div class="progress-track"><div class="progress-fill" data-fill="{{key}}" style="width:{{percent}}%"></div></div>
-          <input class="progress-slider" type="range" min="0" max="100" step="1" value="{{roundPercent percent}}" data-action="slider" data-key="{{key}}" {{#if atCap}}disabled{{/if}}>
+          <input class="progress-slider" type="range" min="0" max="100" step="1" value="{{roundPercent percent}}" data-action="slider" data-key="{{key}}" {{#if atCap}}disabled{{/if}} {{#unless ../canEdit}}disabled{{/unless}}>
           <small data-remaining="{{key}}">{{#if atCap}}Limite atingido: {{cap}} ({{capReason}}){{else}}{{remaining}} XP restantes · Limite {{cap}}{{/if}}</small>
         </article>
       {{/each}}
     </section>
     <section class="add-xp-panel"><h3>Adicionar XP de treinamento</h3>
       <div class="add-xp-controls">
-        <select name="xpAbility">{{#each rows}}<option value="{{key}}" {{#if atCap}}disabled{{/if}}>{{label}}{{#if atCap}} — limite atingido{{/if}}</option>{{/each}}</select>
-        <input type="number" name="xpAmount" min="1" step="1" placeholder="Quantidade de XP">
-        <button type="button" data-action="add-xp"><i class="fas fa-plus"></i> Adicionar XP</button>
+        <select name="xpAbility" {{#unless canEdit}}disabled{{/unless}}>{{#each rows}}<option value="{{key}}" {{#if atCap}}disabled{{/if}}>{{label}}{{#if atCap}} — limite atingido{{/if}}</option>{{/each}}</select>
+        <input type="number" name="xpAmount" min="1" step="1" placeholder="Quantidade de XP" {{#unless canEdit}}disabled{{/unless}}>
+        <button type="button" data-action="add-xp" {{#unless canEdit}}disabled{{/unless}}><i class="fas fa-plus"></i> Adicionar XP</button>
       </div>
     </section>
     <p class="formula-note">Custo: mínimo de 100 XP; acima de 10, 100 × (atributo atual − 10). Limite padrão 20; Bárbaro nível 20 tem Força e Constituição até 25; Epic Boon aplicado libera o atributo escolhido até 30.</p>
