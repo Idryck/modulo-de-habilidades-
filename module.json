@@ -2,7 +2,7 @@
   "id": "aels-progression-system",
   "title": "Ael's Progression System",
   "description": "Painel de progressão individual dos seis atributos para D&D 5e.",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "compatibility": {
     "minimum": "14",
     "verified": "14.365"
